@@ -144,7 +144,7 @@ try {
   await waitFor(() => document.querySelector('[aria-label="Open menu"]'), undefined, 'home screen');
   assert.equal(await evaluate(async () => (await navigator.serviceWorker.ready).scope), url);
   await waitFor(() => !!navigator.serviceWorker.controller, undefined, 'service worker control');
-  await click('＋ Add exercise');
+  await click('Add exercise to this day');
   await waitFor(() => document.querySelector('input[type="search"]'));
   await input('Search exercises', 'Cable Lateral'); await click('Cable Lateral Raise', true);
   await waitFor(() => [...document.querySelectorAll('button')].some((el) => el.textContent === 'Add set'));

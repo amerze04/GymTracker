@@ -70,7 +70,7 @@ function DayContent({ date, today }: { date: string; today: string }) {
     </div>
     {notice && <Message>{notice}</Message>}
     {!data ? <Message>Loading workout…</Message> : <>
-      {data.cards.length === 0 && <section className="empty-state"><span aria-hidden="true" className="empty-symbol">＋</span><h2>A fresh page.</h2><p>Add an exercise to start your workout.</p></section>}
+      {data.cards.length === 0 && <section className="empty-state"><button type="button" className="empty-symbol" aria-label="Add exercise to this day" onClick={() => { void navigate(`/pick/${date}`); }}><span aria-hidden="true">＋</span></button><h2>A fresh page.</h2><p>Add an exercise to start your workout.</p></section>}
       <div className="workout-cards">{data.cards.map((card, index) => <Link className="workout-card" key={card.dayExercise.id} to={`/day/${date}/exercise/${card.exercise.id}`}>
         <header><div><span className="eyebrow">{card.exercise.category}</span><h3>{card.exercise.name}</h3></div><span aria-hidden="true">›</span></header>
         {card.sets.length ? <div className="card-sets">{card.sets.map((set, setIndex) => <div className="set-row" key={set.id}>

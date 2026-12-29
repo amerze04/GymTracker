@@ -7,12 +7,13 @@ changing the Day or Exercise layouts. The spec wins over screenshot details.
 ## Current boundary
 
 **All four phases are complete.** Live app:
-`https://amerze04.github.io/GymTracker/`. Code release `a31ae54` passed build,
+`https://amerze04.github.io/GymTracker/`. Initial code release `a31ae54` passed build,
 browser smoke, deployment and hosted verification. Phase 3 is `fc7ae84`.
 The user authorized this repo's public visibility. Keep future work scoped to
 `amerze04/GymTracker`; no unrelated repository changes or Git permission
 troubleshooting. Read PROGRESS and the phase 4 report before new work. Real
 iPhone checks remain manual and must never be claimed verified by desktop CI.
+Post-launch fixes and user-reported device checks are recorded in PROGRESS.
 
 ## Change discipline
 
