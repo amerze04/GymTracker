@@ -5,12 +5,25 @@
 **All four phases complete.** Live app:
 https://amerze04.github.io/GymTracker/.
 
-Code release **a31ae54ba95889ecd030ba9466bbe043256433c5** passed every job in
+Initial code release **a31ae54ba95889ecd030ba9466bbe043256433c5** passed every job in
 [Actions run 52509886162](https://github.com/amerze04/GymTracker/actions/runs/52509886162):
 build (including real offline/update Chrome smoke), deploy, and hosted verify.
 Hosted verification confirmed the exact commit, **11 precache assets and 14
 HTTPS URLs**. The user made the repo public and chose Actions as Pages source.
 See [the phase 4 report](PHASE_4_REPORT.md). Real iPhone checks remain manual.
+
+## Post-launch updates
+
+The user tested the app on iPhone and reported that it generally works, but the
+central plus on an empty day did nothing. It was a decorative span. Replaced it
+with a labelled native button opening the selected day's exercise picker.
+Regression tests cover selecting an exercise via the plus for today and a past
+day; the Chrome smoke also starts through it. The local full gate passed:
+**67 tests in 14 files**, strict typecheck, build and PWA checks. The existing
+[release workflow](https://github.com/amerze04/GymTracker/actions/workflows/pages.yml)
+gates publication with the browser regression and hosted checks. The user's
+iPhone regression retest is still pending. General device feedback does not
+certify every item in the detailed iPhone checklist.
 
 ## Phase results
 

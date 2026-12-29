@@ -50,7 +50,8 @@ Never convert calendar dates through UTC. Store last-export metadata as well.
 - Calendar button opens a month view. Dots mark days with logged sets. Tap a day
   to jump to it.
 - Add exercise opens a searchable picker with categories, then the exercise
-  screen. An exercise can exist on a day before any sets are entered.
+  screen. The central plus on an empty day opens the same picker for the selected
+  day. An exercise can exist on a day before any sets are entered.
 - Copy previous workout lets the user choose an earlier day and adds its
   exercises **without sets**.
 - Today must update if the app is reopened after midnight.

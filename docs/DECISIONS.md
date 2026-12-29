@@ -142,3 +142,11 @@ update this file and the spec if requirements change.
   Code release a31ae54 passed the actual build/deploy/verify jobs. A final
   documentation-only `[skip ci]` commit records the outcome without a redundant
   app deployment; the live marker remains the verified code-release SHA.
+
+## Post-launch fixes
+
+- The empty-day central plus is a native labelled button opening the selected
+  day's picker. Keep the existing 64px tap target and native click behavior for
+  iPhone taps, keyboard access and VoiceOver; the footer Add exercise remains.
+  Regression coverage follows the plus through exercise selection on today and
+  a historical day, and the real browser smoke starts through this button.

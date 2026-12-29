@@ -20,6 +20,19 @@ function openApp(path = '/') {
 }
 
 describe('workout logging', () => {
+  it.each([0, -1])('opens the exercise picker from the empty-day plus for day offset %i', async (offset) => {
+    const date = addDays(localDate(), offset);
+    openApp(`/day/${date}`);
+    await screen.findByText('A fresh page.');
+    fireEvent.click(screen.getByRole('button', { name: 'Add exercise to this day' }));
+    await screen.findByRole('searchbox');
+    expect(screen.getByRole('link', { name: 'Back' }).getAttribute('href')).toBe(`/day/${date}`);
+    expect(await db.dayExercises.count()).toBe(0);
+    fireEvent.click(await screen.findByRole('button', { name: /Cable Lateral Raise/ }));
+    await screen.findByRole('button', { name: 'Add set' });
+    expect(await db.dayExercises.toArray()).toEqual([expect.objectContaining({ date })]);
+  });
+
   it('picks, logs decimal weight, edits a set, and requires confirmation before deletion', async () => {
     openApp();
     await screen.findByText('A fresh page.');
