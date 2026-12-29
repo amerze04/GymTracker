@@ -22,8 +22,9 @@ update activation retaining every saved table, and a 320px calendar. Light/dark
 and calendar screenshots were inspected. Node 26.7.0/npm 11.19.0 were used for
 the automated gate. No real iPhone checks are claimed verified.
 
-Phase 3 changes remain together for **one commit**, per the user's override. No Git troubleshooting,
-interim commit requests, hosting or deployment workflow. Phase 4 remains separate.
+Phase 3 was committed/pushed as **fc7ae84**, per the user's one-commit override.
+No Git troubleshooting, interim commit requests or deployment were part of
+phase 3. Phase 4 adds deployment separately.
 
 Real iPhone checklist (not verified):
 

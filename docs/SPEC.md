@@ -140,8 +140,8 @@ and backup export/import round trip. Choose the simplest interpretation of
 ambiguities and record it in DECISIONS.
 
 **Current authorization:** phase 1 is complete and the user initialized Git.
-Phases 2 and 3 are complete. Phase 3 used checks after each smaller milestone and
-is prepared for **one commit for the whole phase**, as the user requested.
-Deployment remains a separate phase awaiting the user's next instruction.
+Phases 2 and 3 are complete; phase 3 was committed as one change (`fc7ae84`).
+The user authorized phase 4 deployment to `amerze04/GymTracker` and making that
+repository public if needed for GitHub Pages. Other repositories are out of scope.
 At final product handoff, provide a short real-iPhone test checklist and never
 claim those manual checks are verified.

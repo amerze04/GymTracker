@@ -3,7 +3,7 @@
 A private workout notebook for iPhone Home Screen use, inspired by FitNotes.
 Workouts, exercise notes, history/progress, body weight and settings stay in
 IndexedDB. JSON backup and an offline PWA are implemented. No accounts, backend,
-analytics or online sync. Deployment is the remaining phase, to do together.
+analytics or online sync. Deployment uses GitHub Pages and GitHub Actions.
 
 ## Run and resume
 
@@ -18,8 +18,8 @@ npm run dev
 Open Vite's printed URL. To resume work, read [AGENTS.md](AGENTS.md),
 [PROGRESS](docs/PROGRESS.md), [SPEC](docs/SPEC.md),
 [ARCHITECTURE](docs/ARCHITECTURE.md), then [DECISIONS](docs/DECISIONS.md).
-Layout references are in `screenshots/`. Phase 3 uses one final commit as
-requested; no interim commits or further Git permission troubleshooting.
+Layout references are in `screenshots/`. Phase 3 is committed as `fc7ae84`;
+phase 4 adds the release workflow and hosted verification.
 
 ## Use the app
 
@@ -55,9 +55,10 @@ calendar. Results/screenshots go to ignored `.cache/browser-smoke/`. The agent
 sandbox blocks localhost binding; see PROGRESS for the actual result. This is
 desktop Chrome testing, not real iPhone verification.
 
-## Install on iPhone (after deployment)
+## Install on iPhone
 
-Open the eventual HTTPS Pages URL in Safari → Share → Add to Home Screen, then
+After the first successful deployment, open
+[Gym Tracker](https://amerze04.github.io/GymTracker/) in Safari → Share → Add to Home Screen, then
 launch its icon. On the first online load, wait for **Ready for offline use**
 before testing airplane mode. Subsequent views and charts are precached.
 Service workers are disabled in `npm run dev`; use the production preview for
@@ -86,9 +87,29 @@ Each installation/origin has its own data. Clearing website data or losing the
 device can lose logs. Export regularly; persistent storage and offline caching
 are not backups. Native iOS sharing and Home Screen behavior still need testing.
 
-## Deployment (phase 4, together)
+## Deployment
 
-No hosting or deployment workflow has been added. We will confirm the GitHub
-repository/Pages URL, add Actions to install from the lockfile, run checks,
-upload `dist/`, and deploy. Hash routing and relative manifest/asset paths support
-repository subpaths; the hosted URL and worker scope still need verification.
+[The Pages workflow](.github/workflows/pages.yml) runs on pushes to main, PRs and
+manual Actions runs. It uses Node from `.nvmrc`, `npm ci`, the full check and the
+Chrome offline/update smoke before uploading `dist/`. Only main deploys; PRs
+never publish. A final job verifies the exact hosted commit, HTTPS, manifest
+scope, every precached asset and Workbox runtime. Actions are pinned to release
+SHAs and only the deploy job has Pages/OIDC write permission.
+
+One-time repository setup: Settings → Pages → Source → GitHub Actions. If the
+account plan does not support Pages for a private repo, use public visibility
+(authorized for this project). After setup, push to main or use Actions →
+Check and deploy to GitHub Pages → Run workflow on main. See
+[Actions](https://github.com/amerze04/GymTracker/actions/workflows/pages.yml)
+and [PROGRESS](docs/PROGRESS.md) for actual release status.
+
+Expected URL: https://amerze04.github.io/GymTracker/. Relative asset/manifest
+paths and hash routing support this subpath. To check a published release:
+
+```sh
+npm run verify:deployment -- https://amerze04.github.io/GymTracker/ COMMIT_SHA
+```
+
+The commit marker is invisible metadata, not analytics. Only app assets are
+deployed; workouts and backups are never uploaded. Real iPhone verification
+remains separate from CI and desktop Chrome tests.

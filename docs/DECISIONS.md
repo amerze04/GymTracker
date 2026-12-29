@@ -124,3 +124,17 @@ update this file and the spec if requirements change.
   repository subpath. No browser automation dependency or real user data. The
   sandbox blocks localhost binding, so run `npm run test:browser` from a normal
   terminal; results/screenshots go to ignored `.cache/browser-smoke/`.
+
+## Phase 4 deployment
+
+- Target only amerze04/GymTracker, main branch. Phase 3 is committed/pushed as
+  fc7ae84. The user explicitly authorized public visibility if Pages requires it;
+  repository visibility/Pages settings are not exposed by current GitHub tools.
+- Pin official Actions to verified release SHAs, with version comments. Build
+  and hosted verification get contents-read only; deploy gets Pages/OIDC write.
+  PRs run the full checks/browser smoke but never deploy. Serialize deployments
+  without cancelling an active one.
+- CI reads Node from .nvmrc, uses npm ci and the full gate, runs the existing
+  isolated Chrome smoke, then uploads only dist. Hosted verification checks
+  HTTPS, an invisible commit marker, manifest scope, all precached assets and
+  Workbox runtime, retrying briefly for CDN propagation.

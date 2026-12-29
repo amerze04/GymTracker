@@ -4,7 +4,10 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
   base: './',
-  plugins: [react(), VitePWA({
+  plugins: [react(), {
+    name: 'release-id',
+    transformIndexHtml: () => [{ tag: 'meta', attrs: { name: 'gym-tracker-build', content: process.env.GITHUB_SHA ?? 'local' }, injectTo: 'head' }],
+  }, VitePWA({
     registerType: 'prompt',
     includeManifestIcons: false,
     manifest: {
@@ -38,6 +41,6 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
   },
 });

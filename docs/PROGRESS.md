@@ -2,10 +2,15 @@
 
 ## Current checkpoint
 
-**Phase 3 complete and checked on 2026-12-29. Stop before deployment.** All phase
-3 changes are left together for one commit, per the user's override. No interim
-commit requests or further Git permission troubleshooting. See the
-[phase 3 report](PHASE_3_REPORT.md). Deployment is phase 4 and awaits the user.
+**Phase 4 underway.** Phase 3 is committed and pushed as `fc7ae84`. The user
+authorized deployment to `amerze04/GymTracker`, connected the GitHub app and
+allowed public visibility if Pages needs it. Workflow and hosted-release checker
+are implemented. `npm run check` passed: **65 tests in 14 files**, strict
+typecheck, production build and PWA checks. The user configured Pages in their
+browser because the connected tools do not expose repository settings.
+GitHub confirms the repository is now public, as authorized by the user.
+Preparing the deployment commit and monitoring its real Actions/hosted result
+next. No local Git permission troubleshooting.
 
 ## Four-phase execution plan
 
@@ -14,7 +19,7 @@ commit requests or further Git permission troubleshooting. See the
 | 1. Foundation | Docs, React/strict TS/Vite, hash routing, mobile shell, tests/scripts. | Complete: typecheck, 2 tests, build. Initial commit `71d0ce5`. |
 | 2. Data and logging | Dexie/seed/rules; Day/Track/picker/custom management; calendar/navigation/copy. | Complete: gates after each milestone (22 → 27 → 38 tests). Commits `5909126`, `943ba3c`, `bcd972e`. [Report](PHASE_2_REPORT.md). |
 | 3. Complete local app | History/Progress; body weight/settings/backup; PWA/offline/persistence/update UX. | Complete: all milestone gates and user-run browser smoke passed. One final commit, not per-milestone commits. Details below. |
-| 4. Deployment together | Confirm repo/Pages URL; add Actions, deploy, verify hosted paths/worker scope. | Not started. Full typecheck/tests/build, successful deployment, hosted smoke and real-iPhone checklist, docs and commit. |
+| 4. Deployment together | Confirm repo/Pages URL; add Actions, deploy, verify hosted paths/worker scope. | Local gate passed (65 tests); workflow and hosted checker ready. Publication/Actions/hosted verification in progress. |
 
 Do not build on a failing milestone. Keep the same typecheck/test/build gate for
 future work. The phase 3 one-commit instruction overrides older milestone rules.
@@ -63,9 +68,10 @@ It is desktop Chrome, not real iOS.
   (24.15+); that runtime was not independently tested. Engines allow 22.22.2+ / 26+.
 - The user installed Recharts and vite-plugin-pwa because sandbox npm access is
   blocked. Lockfile includes them; no extra browser-test dependency was added.
-- Git writes were blocked earlier; no commit/push or permission changes were
-  attempted in phase 3. All phase 3 changes remain ready for one commit.
-- No GitHub Pages workflow/hosting yet. Native iPhone Home Screen/standalone,
+- Phase 3 was committed/pushed by the user as fc7ae84. Phase 4 publishing uses
+  the authorized GitHub connection, scoped only to GymTracker.
+- GitHub Pages workflow is implemented; actual hosting result is pending the
+  first run. Native iPhone Home Screen/standalone,
   touch/keyboard/dialog behavior, share sheet, persistence, midnight and actual
   iOS offline/update behavior remain manual checks; see the report checklist.
 - Service workers are production-only. First online load must finish precaching

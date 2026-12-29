@@ -89,4 +89,10 @@ Review update plus explicit reload confirmation. A readonly transaction across
 all tables waits behind pending writes before activation/reload. Updates clean
 obsolete app caches, never IndexedDB. Desktop Chrome smoke tests use an isolated
 temporary profile; real iPhone checks and hosted scope checks remain separate.
-Deployment/Actions are phase 4 and have not been added.
+`.github/workflows/pages.yml` builds/tests on main pushes, PRs and manual runs.
+An isolated Chrome offline/update test gates artifact upload. Only main can
+deploy to the github-pages environment, with Pages/OIDC write permission scoped
+to that job. The hosted verify job checks an invisible commit-SHA meta tag,
+HTTPS, app-relative manifest/asset URLs, every precache URL and Workbox runtime.
+Pinned Actions and Node from .nvmrc keep the pipeline reproducible. The app
+remains origin-local; CI uploads dist only, never IndexedDB or backup data.

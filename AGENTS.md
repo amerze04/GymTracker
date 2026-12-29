@@ -6,11 +6,11 @@ changing the Day or Exercise layouts. The spec wins over screenshot details.
 
 ## Current boundary
 
-**Phase 3 is complete and checked. Stop before deployment.** The user requested
-**one commit for the whole phase**, overriding the earlier per-milestone commit
-rule. Changes are left together for that commit; do not resume Git permission
-troubleshooting or request interim commits. Deployment remains phase 4 and is
-not yet authorized. Read the phase 3 report and PROGRESS before resuming.
+**Phase 4 deployment is authorized** for `amerze04/GymTracker` only. Phase 3 is
+committed/pushed as `fc7ae84`. Check Pages Actions, publish and verify the hosted
+release. The user authorized making this repository public if needed for Pages.
+Do not resume local Git permission troubleshooting or modify unrelated repos.
+Record actual hosted results and any settings/access blockers in PROGRESS.
 
 ## Change discipline
 
