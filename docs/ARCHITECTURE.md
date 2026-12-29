@@ -6,7 +6,8 @@ Vite serves a strict TypeScript React app. `src/main.tsx` mounts React and a
 HashRouter; `src/App.tsx` defines a root setup screen and an unknown-route screen
 with an in-app link home. CSS provides system colors, safe-area padding, and a
 mobile layout.
-There is no data layer, workout UI, service worker, or deployed site yet.
+The phase 2 data layer now implements the schema and pure rules below. Workout
+UI is next. There is no service worker or deployed site yet.
 
 ## Target structure
 
@@ -36,9 +37,10 @@ Numeric auto-increment IDs identify exercises, day exercises, and sets. Use
 | bodyWeights | date primary key | one kg value per local date |
 | settings | fixed singleton key | unit, seed version, last-export metadata |
 
-These are planned indexes, not an existing database. Define the first Dexie
-version in phase 2. IndexedDB does not enforce foreign keys; transactions and
-backup validation must enforce them. Removing a day exercise deletes its sets
+Dexie version 1 implements these indexes in `src/db/database.ts`. Its populate
+transaction seeds 60 exercises and singleton settings only on database creation.
+IndexedDB does not enforce foreign keys; `workouts.ts` validates relationships
+and owns transactional writes. Removing a day exercise deletes its sets
 atomically after confirmation. Archiving only changes the exercise flag.
 
 ## Data flow and rules

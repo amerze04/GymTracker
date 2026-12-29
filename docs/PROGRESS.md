@@ -2,9 +2,10 @@
 
 ## Current checkpoint
 
-**Phase 1 complete and checked on 2026-12-29. Stopped as requested.** The user
-can now initialize Git and make the initial commit. Do not start phase 2 without
-their request.
+**Phase 2 underway.** The user initialized Git (initial commit `71d0ce5`) and
+authorized phase 2 on 2026-12-29. Data layer/pure rules milestone is complete;
+current milestone: workout logging screens.
+Stop after the three phase 2 milestones, checks, commits, and a short report.
 
 Written: all six documentation files, React/strict TypeScript/Vite configuration,
 HashRouter and unknown-route recovery, setup screen, safe-area/system-theme CSS,
@@ -26,8 +27,16 @@ features pass the full gate. Once Git exists, keep commits small and reviewable.
 
 ## Not implemented yet
 
-All workout/data functionality, seed catalog, charts, backup, PWA/offline support,
-icons, persistence request, deployment workflow, and hosting.
+Workout screens/navigation, charts, backup, PWA/offline support, icons,
+persistence request, deployment workflow, and hosting.
+
+## Phase 2 milestone results
+
+1. Data and rules: Dexie v1, creation-only 60-exercise catalog, validated
+   transactional logging/custom exercise operations, local dates, units/decimal
+   parsing, prefill, Epley and derived records. `npm run check` passed: strict
+   typecheck, 22 tests in 3 files, production build. Includes real database
+   reopen, seed-once, validation, uniqueness and archive/history tests.
 
 ## Verification
 

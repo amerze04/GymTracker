@@ -139,7 +139,8 @@ once Git exists. Required Vitest tests: prefill, records, 1RM, local dates, unit
 and backup export/import round trip. Choose the simplest interpretation of
 ambiguities and record it in DECISIONS.
 
-**Current stop point:** after initial documentation and project setup, stop so
-the user can initialize Git. Do not proceed with features or deployment yet.
+**Current authorization:** phase 1 is complete and the user initialized Git.
+Implement phase 2, then stop with a short report. Phase 3 and deployment await
+the user's next instruction.
 At final product handoff, provide a short real-iPhone test checklist and never
 claim those manual checks are verified.

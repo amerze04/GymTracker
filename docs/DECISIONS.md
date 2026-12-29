@@ -54,3 +54,17 @@
 
 Revisit a planned choice if implementation exposes a simpler correct option;
 update this file and the spec if requirements change.
+
+## Phase 2 implementation
+
+- Dexie version 1 uses its creation-only populate event for the 60-exercise
+  catalog and settings. Persistence tests reopen the same database to verify
+  notes/logs survive without reseeding.
+- Accept finite weights >=0 and positive integer reps (up to 10,000); cap stored
+  weights at 100,000 kg to reject accidental extreme inputs. Blank added weight
+  means bodyweight alone. Retain full precision in kg; display up to 2 decimals.
+- Custom names must be unique ignoring case, 1–100 characters; notes are limited
+  to 500 characters. Do not allow changing an exercise's type after sets exist:
+  doing so would reinterpret history. Archived custom exercises can be restored.
+- Test pure rules and actual Dexie transactions in Node/fake IndexedDB; use
+  jsdom and Testing Library for interactive logging/navigation tests.

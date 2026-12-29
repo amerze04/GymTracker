@@ -6,9 +6,10 @@ changing the Day or Exercise layouts. The spec wins over screenshot details.
 
 ## Current boundary
 
-The user authorized **initial documentation and project setup only**. Stop after
-phase 1 checks so they can initialize Git. Do not initialize Git, make a commit,
-implement tracking, or deploy in this session. Resume only when asked.
+The user initialized Git and authorized **phase 2: data and workout logging**.
+Implement and check its three smaller milestones, updating docs and committing
+after each. Stop after phase 2 with a short report. Phase 3 and deployment are
+not yet authorized.
 
 ## Change discipline
 
