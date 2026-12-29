@@ -1,0 +1,78 @@
+# Architecture
+
+## Current foundation
+
+Vite serves a strict TypeScript React app. `src/main.tsx` mounts React and a
+HashRouter; `src/App.tsx` defines a root setup screen and an unknown-route screen
+with an in-app link home. CSS provides system colors, safe-area padding, and a
+mobile layout.
+There is no data layer, workout UI, service worker, or deployed site yet.
+
+## Target structure
+
+```text
+src/
+  db/          Dexie schema, explicit migrations, once-only seed, JSON backup
+  logic/       pure dates, units, 1RM, prefill, records and session summaries
+  screens/     Day, Exercise, ExercisePicker/Management, BodyWeight, Settings
+  components/  shared controls, calendar, dialogs, charts, navigation
+```
+
+Folders for later work start empty. Keep queries and writes near the screens
+using them; introduce a shared hook only when needed. Local React state handles
+forms/navigation. Dexie's live queries refresh persisted views, using its small
+React hooks package. No separate store or repository/service hierarchy.
+
+## Planned schema and indexes
+
+Numeric auto-increment IDs identify exercises, day exercises, and sets. Use
+`WorkoutSet` as the TypeScript name to avoid colliding with JavaScript `Set`.
+
+| Table | Keys and useful indexes | Relationship/invariant |
+| --- | --- | --- |
+| exercises | `++id`, category, name | note/type/custom/archive flags |
+| dayExercises | `++id`, date, exerciseId, unique `[date+exerciseId]` | exercise FK; position orders cards |
+| sets | `++id`, dayExerciseId | day exercise FK; kg/reps/createdAt |
+| bodyWeights | date primary key | one kg value per local date |
+| settings | fixed singleton key | unit, seed version, last-export metadata |
+
+These are planned indexes, not an existing database. Define the first Dexie
+version in phase 2. IndexedDB does not enforce foreign keys; transactions and
+backup validation must enforce them. Removing a day exercise deletes its sets
+atomically after confirmation. Archiving only changes the exercise flag.
+
+## Data flow and rules
+
+1. A route selects a local date and optionally an exercise.
+2. A live Dexie query supplies exercises/sets. Pure functions derive prefill,
+   records, and chart series from those rows.
+3. Controlled inputs retain decimal text; parse comma or dot on validation and
+   convert display units to kg once at the persistence boundary.
+4. Transactional writes update Dexie; dependent views refresh. Records remain
+   derived, so editing/deleting history cannot leave stale flags.
+
+Calendar strings use local Date components and local calendar arithmetic.
+Recompute today on focus/visibility and at local midnight, preserving an
+explicit historical selection. `createdAt` is a timestamp, not a calendar date;
+order sets by createdAt and then ID. Render weights in the selected unit.
+
+## Migrations and backups (planned)
+
+Keep released Dexie versions; append versions and `upgrade` transforms for
+changes. Populate the initial catalog and singleton settings atomically once.
+Never reseed on render or reset a database during a service worker update.
+
+Backups use a versioned JSON envelope containing every table and export metadata.
+Validate types, finite numbers, ranges, local date validity, unique keys, and
+foreign keys before asking to replace anything. Replace all tables in a single
+transaction, preserving IDs and archived history. Unsupported backup versions
+are rejected without altering the current database. Test real Dexie operations
+against fake IndexedDB, including rollback on failure.
+
+## PWA and hosting (later phases)
+
+Phase 3 adds manifest/icons, local app-shell precaching through vite-plugin-pwa,
+persistent storage request, and an explicit update prompt to protect unsaved
+inputs. All fonts/assets stay local. Phase 4 adds the GitHub Pages Actions
+workflow and verifies repository subpath/scope behavior with the user. Relative
+Vite asset paths and hash routes keep the foundation independent of repo name.

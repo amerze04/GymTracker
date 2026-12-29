@@ -1,0 +1,146 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #172b28;
+  background: #f5f7f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light dark;
+  --surface: #ffffff;
+  --muted: #566963;
+  --accent: #146b52;
+  --accent-soft: #e4f2e9;
+  --border: #dce5df;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: 1rem;
+}
+
+.app-shell {
+  width: min(100%, 34rem);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(1.5rem + env(safe-area-inset-top))
+    calc(1.5rem + env(safe-area-inset-right))
+    calc(2rem + env(safe-area-inset-bottom))
+    calc(1.5rem + env(safe-area-inset-left));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 0.875rem;
+  color: #ffffff;
+  background: #146b52;
+  font-size: 0.875rem;
+  letter-spacing: -0.03em;
+}
+
+.intro {
+  padding: 4.5rem 0 2rem;
+}
+
+.eyebrow,
+.status-label {
+  color: var(--accent);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+h1 {
+  margin: 1rem 0;
+  font-size: clamp(2.5rem, 10vw, 3.75rem);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.intro-copy {
+  font-size: 1.0625rem;
+}
+
+.setup-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+
+.status-label {
+  display: inline-block;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.5rem;
+  background: var(--accent-soft);
+}
+
+h2 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.375rem;
+  letter-spacing: -0.03em;
+}
+
+.setup-card p {
+  margin: 0;
+}
+
+.button-link {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  color: #ffffff;
+  background: #146b52;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #edf5ef;
+    background: #111916;
+    --surface: #1b2620;
+    --muted: #a9bcb0;
+    --accent: #87d6af;
+    --accent-soft: #253c30;
+    --border: #304137;
+  }
+}

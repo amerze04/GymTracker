@@ -1,0 +1,56 @@
+# Decisions
+
+## 2026-12-29 — Scope and workflow
+
+- Four phases group the requested smaller milestones; deployment remains its
+  own collaborative phase. Stop after foundation checks. The user initializes
+  Git and owns the first commit; later milestones end in checked commits.
+- Use npm and commit its lockfile for repeatable installs. Use Node 22.12+ or
+  24 LTS with a Vite-compatible dependency set. No lint/format framework yet:
+  strict TypeScript, behavior tests, and builds are the initial gate.
+- Add dependencies when first used: React/Router and build/test tools now;
+  Dexie, Recharts, and the PWA plugin in their feature phases. Do not present a
+  scaffold as an offline-capable tracker. No deployment workflow until phase 4.
+- Target Safari 16.4+ in the production build; keep the initial setup test in
+  Node with React server rendering to avoid adding a DOM simulator before
+  interactive features need one. The scaffold also checks the unknown-route
+  recovery link. Neither test verifies browser interactions.
+- Keep the supplied screenshots as references. Follow their cards/tabs/steppers,
+  while using the spec's labels and excluding screenshot-only features.
+
+## Planned behavior where the spec leaves a choice
+
+- Each friend uses an independent installation and database; there is no shared
+  group data. Backup is the explicit transfer/recovery mechanism.
+- One instance of an exercise per day, enforced by a compound unique index.
+  Copying a workout appends missing exercises in source order and skips existing
+  ones; never copies sets or replaces current entries.
+- "Today’s sets" on a past exercise screen means that screen's selected day.
+  Prefill's fallback is the latest set on that selected day, including the first
+  session after its first entry. If neither source exists, fields stay empty.
+- A session is a local day with at least one set. Empty DayExercise rows do not
+  count as sessions, calendar dots, or record history.
+- Records use date, then createdAt, then ID to define "earlier." All sets on the
+  first session date are excluded. Subsequent sets can beat earlier same-day
+  sets. Ties are not records. Bodyweight with no added weight means zero added
+  weight; no body mass is inferred. An empty qualifying prior-set pool is
+  treated as no previous reps benchmark, after the first-session exclusion.
+- Epley uses `weight * (1 + reps / 30)`, except one rep returns weight. Weighted
+  volume is the sum of weight × reps; bodyweight progress reports reps and added
+  weight, without estimating body mass.
+- Start calendar weeks on Monday. Progress ranges use local calendar subtraction
+  with end-of-month clamping, anchored on the selected day; All has no lower bound.
+- Archive custom exercises instead of deleting them. Hide archived exercises
+  from adding to days; existing cards and history stay readable. Seeded exercise
+  definitions stay fixed, but their notes remain editable.
+- Prefer explicit confirmation for set/day-exercise/body-weight deletion; avoid
+  complex undo state. Backup replacement always requires confirmation.
+- An exported timestamp records successful share completion or download handoff;
+  the browser cannot verify that the user retained the file. Store instants as
+  timestamps; only calendar dates must avoid UTC conversion.
+- Request persistent storage as a best effort. A denied/unsupported request must
+  not block logging. Backups remain necessary; service worker caches never own
+  user data, and updates must not reset IndexedDB.
+
+Revisit a planned choice if implementation exposes a simpler correct option;
+update this file and the spec if requirements change.
