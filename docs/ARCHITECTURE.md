@@ -3,11 +3,11 @@
 ## Current foundation
 
 Vite serves a strict TypeScript React app. `src/main.tsx` mounts React and a
-HashRouter; `src/App.tsx` defines a root setup screen and an unknown-route screen
-with an in-app link home. CSS provides system colors, safe-area padding, and a
-mobile layout.
-The phase 2 data layer now implements the schema and pure rules below. Workout
-UI is next. There is no service worker or deployed site yet.
+HashRouter; `src/App.tsx` defines Day, Exercise Track, exercise picker, and custom
+exercise management routes, plus unknown-route recovery. CSS provides system
+colors, safe-area padding, and a mobile layout. DatabaseGate opens Dexie before
+rendering routes; StorageBoundary provides a retry screen without clearing data.
+There is no service worker or deployed site yet.
 
 ## Target structure
 
@@ -19,10 +19,11 @@ src/
   components/  shared controls, calendar, dialogs, charts, navigation
 ```
 
-Folders for later work start empty. Keep queries and writes near the screens
-using them; introduce a shared hook only when needed. Local React state handles
-forms/navigation. Dexie's live queries refresh persisted views, using its small
-React hooks package. No separate store or repository/service hierarchy.
+Screens query Dexie through useLiveQuery; `db/workouts.ts` holds validated writes
+and shared day/session queries. Local React state handles forms and dialogs.
+The shared useAction hook prevents duplicate submissions and displays errors.
+Native dialogs provide focus trapping, Escape dismissal and modal semantics.
+No separate store or repository/service hierarchy.
 
 ## Planned schema and indexes
 
@@ -52,6 +53,11 @@ atomically after confirmation. Archiving only changes the exercise flag.
    convert display units to kg once at the persistence boundary.
 4. Transactional writes update Dexie; dependent views refresh. Records remain
    derived, so editing/deleting history cannot leave stale flags.
+
+Track derives the next draft from the last earlier nonempty session and refreshes
+it after writes; background query updates do not overwrite a draft the user has
+started editing. Notes and set edits use dialogs. Custom exercise management
+uses separate hash routes; archiving preserves all DayExercise/Set rows.
 
 Calendar strings use local Date components and local calendar arithmetic.
 Recompute today on focus/visibility and at local midnight, preserving an

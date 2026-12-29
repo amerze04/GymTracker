@@ -4,7 +4,7 @@
 
 **Phase 2 underway.** The user initialized Git (initial commit `71d0ce5`) and
 authorized phase 2 on 2026-12-29. Data layer/pure rules milestone is complete;
-current milestone: workout logging screens.
+logging screens are complete; next milestone: calendar and day navigation.
 Stop after the three phase 2 milestones, checks, commits, and a short report.
 
 Written: all six documentation files, React/strict TypeScript/Vite configuration,
@@ -27,7 +27,7 @@ features pass the full gate. Once Git exists, keep commits small and reviewable.
 
 ## Not implemented yet
 
-Workout screens/navigation, charts, backup, PWA/offline support, icons,
+Calendar/day navigation and workout copy, charts, backup, PWA/offline support, icons,
 persistence request, deployment workflow, and hosting.
 
 ## Phase 2 milestone results
@@ -37,6 +37,15 @@ persistence request, deployment workflow, and hosting.
    parsing, prefill, Epley and derived records. `npm run check` passed: strict
    typecheck, 22 tests in 3 files, production build. Includes real database
    reopen, seed-once, validation, uniqueness and archive/history tests.
+   The agent's Git write was blocked by `.git` permissions; the user created
+   the milestone commit from their terminal.
+2. Logging complete: Day cards, Track/last-session comparison/record marks,
+   decimal steppers, note editing, searchable category picker, custom exercise
+   creation/edit/archive/restore, native confirmation dialogs, and storage-error
+   handling implemented. `npm run check` passed: strict typecheck, 27 tests in
+   4 files, production build. Interactive tests cover picker → logging → edit →
+   confirmed deletion, prefill advancement and records, bodyweight, note editing,
+   invalid input rejection, day-exercise removal, and custom archive/restore.
 
 ## Verification
 

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import App from './App';
 
 describe('application foundation', () => {
-  it('renders the setup route without browser storage or a backend', () => {
+  it('renders the day loading state before browser storage is available', () => {
     const html = renderToStaticMarkup(
       <MemoryRouter initialEntries={['/']}>
         <App />
@@ -13,7 +13,7 @@ describe('application foundation', () => {
 
     expect(html).toContain('<main');
     expect(html).toContain('Gym Tracker');
-    expect(html).toContain('Workout logging will be added in the next phase.');
+    expect(html).toContain('Loading workout');
   });
 
   it('provides an in-app way home from an unknown route', () => {

@@ -1,8 +1,9 @@
 # Gym Tracker
 
 A private, offline-first workout notebook for iPhone Home Screen use, inspired
-by FitNotes. **Currently a project foundation only:** workout logging, local
-storage, charts, backups, and PWA installation arrive in later phases.
+by FitNotes. Local workout logging is now implemented: exercise cards, Track,
+last-session prefill, record marks, notes, searchable picker, and custom exercise
+management. Charts, backups, and PWA installation arrive in phase 3.
 
 ## Start and resume
 
@@ -22,8 +23,9 @@ Open the local URL printed by Vite. To resume work, read
 [specification](docs/SPEC.md), [architecture](docs/ARCHITECTURE.md), and
 [decisions](docs/DECISIONS.md). Layout references are in `screenshots/`.
 
-The current handoff stops after setup. Initialize your Git repository and make
-the initial commit when ready; Git initialization is intentionally left to you.
+Git is initialized. Phase 2 is underway; PROGRESS records its smaller milestones
+and actual check results. The agent cannot write inside `.git` in this workspace,
+so milestone commits currently require the user's terminal.
 
 ## Check, test, and build
 
@@ -36,9 +38,9 @@ npm run preview
 
 `npm run check` runs typecheck, tests, and build in sequence, stopping on failure.
 `npm run test:watch` runs Vitest interactively. The production output is `dist/`.
-The initial smoke tests check server rendering of the setup screen and an
-unknown route's recovery link; business rule and database tests will be added
-alongside those features.
+Tests cover pure workout rules, real Dexie transactions with fake IndexedDB,
+and interactive logging/management in jsdom. Native dialog behavior is simulated
+in jsdom; its focus/keyboard behavior still needs a real browser/iPhone check.
 
 ## Deployment (phase 4, with the user)
 

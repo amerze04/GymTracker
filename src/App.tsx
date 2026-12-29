@@ -1,10 +1,20 @@
 import { Link, Route, Routes } from 'react-router-dom';
-import SetupScreen from './screens/Setup/SetupScreen';
+import DayScreen from './screens/Day/DayScreen';
+import ExerciseScreen from './screens/Exercise/ExerciseScreen';
+import ExercisePickerScreen from './screens/ExercisePicker/ExercisePickerScreen';
+import ExerciseManagementScreen from './screens/ExerciseManagement/ExerciseManagementScreen';
+import ExerciseEditorScreen from './screens/ExerciseManagement/ExerciseEditorScreen';
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<SetupScreen />} />
+      <Route path="/" element={<DayScreen />} />
+      <Route path="/day/:date" element={<DayScreen />} />
+      <Route path="/day/:date/exercise/:exerciseId" element={<ExerciseScreen />} />
+      <Route path="/pick/:date" element={<ExercisePickerScreen />} />
+      <Route path="/exercises" element={<ExerciseManagementScreen />} />
+      <Route path="/exercises/new" element={<ExerciseEditorScreen />} />
+      <Route path="/exercises/:exerciseId/edit" element={<ExerciseEditorScreen />} />
       <Route
         path="*"
         element={
