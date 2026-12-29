@@ -3,11 +3,13 @@
 A private, offline-first workout notebook for iPhone Home Screen use, inspired
 by FitNotes. Local workout logging is now implemented: exercise cards, Track,
 last-session prefill, record marks, notes, searchable picker, and custom exercise
-management. Charts, backups, and PWA installation arrive in phase 3.
+management, calendar/day navigation, and copying earlier workouts without sets.
+Charts, backups, and PWA installation arrive in phase 3.
 
 ## Start and resume
 
-Use Node 22.12+ or Node 24 LTS and npm. From this directory:
+Use current Node 24 LTS (24.15+) and npm (`nvm use` reads `.nvmrc`). Node 22.22.2+
+or 26+ also satisfies the test dependencies. From this directory:
 
 ```sh
 npm ci
@@ -23,9 +25,18 @@ Open the local URL printed by Vite. To resume work, read
 [specification](docs/SPEC.md), [architecture](docs/ARCHITECTURE.md), and
 [decisions](docs/DECISIONS.md). Layout references are in `screenshots/`.
 
-Git is initialized. Phase 2 is underway; PROGRESS records its smaller milestones
-and actual check results. The agent cannot write inside `.git` in this workspace,
-so milestone commits currently require the user's terminal.
+Phase 2 is implemented and checked; see the [short report](docs/PHASE_2_REPORT.md).
+Git is initialized. The agent cannot write inside `.git` in this workspace, so
+milestone commits require the user's terminal. Phase 3 awaits your instruction.
+
+## Try the current app
+
+Add an exercise from the searchable catalog, enter weight/reps, and add sets.
+Tap a set to edit/delete, or edit the short exercise note. The previous session
+stays visible and preloads the next set. Use Exercises for custom definitions.
+Day arrows, horizontal swipes, Today, and the calendar navigate local dates.
+Copy previous workout adds exercises without sets; duplicates/archived entries
+are skipped. Logs persist in IndexedDB through reloads on the same origin.
 
 ## Check, test, and build
 
@@ -62,8 +73,8 @@ service-worker/offline installation test.
 The planned Settings → Export creates a complete JSON backup using the share
 sheet when supported or a download otherwise. Save it in Files or another safe
 location. Settings → Import validates a backup and asks before replacing all
-current data. Last-export date appears in Settings. None of this is implemented
-yet; do not enter real training data until persistence and backup are ready.
+current data. Last-export date appears in Settings. Export/import are not
+implemented yet; persistence works, but use test logs until backup is available.
 
 Each installation stores its own data; there is no account or sync. Clearing
 website data or losing the device can lose logs. Persistent storage is a best

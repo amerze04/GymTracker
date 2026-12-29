@@ -67,7 +67,7 @@ function Track({ date, exercise, sessions, unit }: { date: string; exercise: Exe
     {noteOpen && <NoteEditor exercise={exercise} onClose={() => setNoteOpen(false)} />}
     {editing && <EditSet set={editing} type={exercise.type} unit={unit} onClose={() => setEditing(null)} />}
     {removeOpen && current && <ConfirmDialog title="Remove exercise?" description="This removes the exercise and all its sets from this day. Other days and the exercise catalog are kept."
-      confirmLabel="Remove" busy={action.busy} onCancel={() => setRemoveOpen(false)} onConfirm={() => { void action.run(async () => { await removeDayExercise(current.dayExerciseId); navigate(back, { replace: true }); }); }} />}
+      confirmLabel="Remove" busy={action.busy} error={action.error} onCancel={() => setRemoveOpen(false)} onConfirm={() => { void action.run(async () => { await removeDayExercise(current.dayExerciseId); navigate(back, { replace: true }); }); }} />}
   </main>;
 }
 
@@ -89,7 +89,7 @@ function EditSet({ set, type, unit, onClose }: { set: WorkoutSet; type: Exercise
     <SetForm type={type} unit={unit} initial={draftFromSet(set, unit)} label="Save changes" onSave={async (weightKg, reps) => { await saveSet(set.dayExerciseId, weightKg, reps, set.id); onClose(); }} />
     <button type="button" className="danger-text full-width" disabled={action.busy} onClick={() => setDeleting(true)}>Delete set</button>
     <ActionError error={action.error} />
-    {deleting && <ConfirmDialog title="Delete this set?" description="This set will be removed from the session. Records will be recalculated." busy={action.busy}
+    {deleting && <ConfirmDialog title="Delete this set?" description="This set will be removed from the session. Records will be recalculated." busy={action.busy} error={action.error}
       onCancel={() => setDeleting(false)} onConfirm={() => { void action.run(async () => { await db.sets.delete(set.id); onClose(); }); }} />}
   </Dialog>;
 }

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 
-export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export function Dialog({ title, onClose, children, className }: { title: string; onClose: () => void; children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   useEffect(() => {
@@ -13,7 +13,7 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
     };
   }, []);
   return (
-    <dialog ref={ref} aria-labelledby={titleId} onCancel={(e) => { e.preventDefault(); onClose(); }}
+    <dialog ref={ref} className={className} aria-labelledby={titleId} onCancel={(e) => { e.preventDefault(); onClose(); }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="dialog-content">
         <header className="dialog-header"><h2 id={titleId}>{title}</h2><button type="button" className="icon-button" onClick={onClose} aria-label="Close">×</button></header>
@@ -23,11 +23,12 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
   );
 }
 
-export function ConfirmDialog({ title, description, confirmLabel = 'Delete', busy, onCancel, onConfirm }: {
-  title: string; description: string; confirmLabel?: string; busy: boolean; onCancel: () => void; onConfirm: () => void;
+export function ConfirmDialog({ title, description, confirmLabel = 'Delete', busy, error, onCancel, onConfirm }: {
+  title: string; description: string; confirmLabel?: string; busy: boolean; error?: string; onCancel: () => void; onConfirm: () => void;
 }) {
   return <Dialog title={title} onClose={() => { if (!busy) onCancel(); }}>
     <p>{description}</p>
+    {error && <p className="error" role="alert">{error}</p>}
     <div className="button-row">
       <button type="button" className="secondary" disabled={busy} onClick={onCancel}>Cancel</button>
       <button type="button" className="danger" disabled={busy} onClick={onConfirm}>{busy ? 'Working…' : confirmLabel}</button>

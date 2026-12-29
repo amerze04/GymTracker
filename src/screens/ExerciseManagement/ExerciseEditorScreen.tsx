@@ -45,6 +45,6 @@ function Editor({ exercise, backTo }: { exercise: Exercise | null; backTo: strin
       else void action.run(async () => { await setArchived(exercise.id, false); navigate(backTo); });
     }}>{exercise.isArchived ? 'Restore exercise' : 'Archive exercise'}</button>}
     {archiveOpen && exercise && <ConfirmDialog title="Archive exercise?" description="It will be hidden from the picker. Your existing workouts and history will stay available."
-      confirmLabel="Archive" busy={action.busy} onCancel={() => setArchiveOpen(false)} onConfirm={() => { void action.run(async () => { await setArchived(exercise.id, true); navigate(backTo); }); }} />}
+      confirmLabel="Archive" busy={action.busy} error={action.error} onCancel={() => setArchiveOpen(false)} onConfirm={() => { void action.run(async () => { await setArchived(exercise.id, true); navigate(backTo); }); }} />}
   </main>;
 }

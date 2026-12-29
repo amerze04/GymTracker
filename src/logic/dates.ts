@@ -33,3 +33,25 @@ export function millisecondsUntilMidnight(now = new Date()): number {
   const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   return Math.max(1, next.getTime() - now.getTime());
 }
+
+export function startOfMonth(value: string): string {
+  parseLocalDate(value);
+  return `${value.slice(0, 7)}-01`;
+}
+
+export function addMonths(value: string, count: number): string {
+  const date = parseLocalDate(value);
+  const day = date.getDate();
+  date.setDate(1);
+  date.setMonth(date.getMonth() + count);
+  const end = new Date(date.getFullYear(), date.getMonth() + 1, 0, 12).getDate();
+  date.setDate(Math.min(day, end));
+  return localDate(date);
+}
+
+export function monthGrid(value: string): string[][] {
+  const first = startOfMonth(value);
+  const mondayOffset = (parseLocalDate(first).getDay() + 6) % 7;
+  const start = addDays(first, -mondayOffset);
+  return Array.from({ length: 6 }, (_, week) => Array.from({ length: 7 }, (_, day) => addDays(start, week * 7 + day)));
+}

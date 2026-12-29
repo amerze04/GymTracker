@@ -13,7 +13,7 @@ export function recordSetIds(type: ExerciseType, sessions: Session[]): Set<numbe
       const weight = set.weightKg ?? 0;
       const score = type === 'weighted' ? estimatedOneRepMax(weight, set.reps) : set.reps;
       const benchmark = type === 'weighted' ? best
-        : Math.max(0, ...earlier.filter((s) => s.weight >= weight).map((s) => s.reps));
+        : earlier.reduce((max, s) => s.weight >= weight ? Math.max(max, s.reps) : max, 0);
       if (session.date !== firstDate && score > benchmark) records.add(set.id);
       best = Math.max(best, score);
       earlier.push({ weight, reps: set.reps });

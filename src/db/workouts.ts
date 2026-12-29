@@ -97,3 +97,39 @@ export async function saveNote(id: number, note: string, database = db): Promise
   if (note.length > 500) throw new Error('Keep the note under 500 characters.');
   if (!await database.exercises.update(id, { note: note.trim() })) throw new Error('Exercise not found.');
 }
+
+export async function loggedDates(database = db): Promise<Set<string>> {
+  const sets = await database.sets.toArray();
+  const ids = [...new Set(sets.map((set) => set.dayExerciseId))];
+  const days = await database.dayExercises.bulkGet(ids);
+  return new Set(days.flatMap((day) => day ? [day.date] : []));
+}
+
+export async function earlierWorkouts(before: string, database = db): Promise<{ date: string; exercises: number }[]> {
+  const days = await database.dayExercises.where('date').below(before).toArray();
+  const counts = new Map<string, number>();
+  for (const day of days) counts.set(day.date, (counts.get(day.date) ?? 0) + 1);
+  return [...counts].sort(([a], [b]) => b.localeCompare(a)).map(([date, exercises]) => ({ date, exercises }));
+}
+
+export async function copyWorkout(source: string, target: string, database = db): Promise<number> {
+  assertLogDate(source);
+  assertLogDate(target);
+  if (source >= target) throw new Error('Choose an earlier workout to copy.');
+  return database.transaction('rw', database.exercises, database.dayExercises, async () => {
+    const sourceRows = await database.dayExercises.where('date').equals(source).sortBy('position');
+    if (!sourceRows.length) throw new Error('This day has no exercises to copy.');
+    const targetRows = await database.dayExercises.where('date').equals(target).toArray();
+    const existing = new Set(targetRows.map((row) => row.exerciseId));
+    let position = Math.max(-1, ...targetRows.map((row) => row.position)) + 1;
+    let added = 0;
+    for (const row of sourceRows) {
+      const exercise = await database.exercises.get(row.exerciseId);
+      if (!exercise || exercise.isArchived || existing.has(exercise.id)) continue;
+      await database.dayExercises.add({ date: target, exerciseId: exercise.id, position: position++ });
+      existing.add(exercise.id);
+      added++;
+    }
+    return added;
+  });
+}

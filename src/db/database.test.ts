@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { GymDatabase } from './database';
-import { addExerciseToDay, getDay, getSessions, removeDayExercise, saveCustomExercise, saveNote, saveSet, setArchived } from './workouts';
+import { addExerciseToDay, copyWorkout, earlierWorkouts, getDay, getSessions, loggedDates, removeDayExercise, saveCustomExercise, saveNote, saveSet, setArchived } from './workouts';
 
 let database: GymDatabase;
 beforeEach(async () => { database = new GymDatabase(`test-${crypto.randomUUID()}`); await database.open(); });
@@ -57,5 +57,36 @@ describe('database and catalog', () => {
     await setArchived(id, false, database);
     await expect(addExerciseToDay('2026-01-02', id, database)).resolves.toBeTypeOf('number');
     await expect(setArchived(1, true, database)).rejects.toThrow('custom');
+  });
+
+  it('copies only missing active exercises, preserving order and all existing sets', async () => {
+    const source = await addExerciseToDay('2026-01-01', 2, database);
+    await addExerciseToDay('2026-01-01', 1, database);
+    await addExerciseToDay('2026-01-01', 3, database);
+    await saveSet(source, 50, 8, undefined, database);
+    const custom = await saveCustomExercise({ name: 'Archived custom', category: 'Chest', type: 'weighted', note: '' }, undefined, database);
+    await addExerciseToDay('2026-01-01', custom, database);
+    await setArchived(custom, true, database);
+    const current = await addExerciseToDay('2026-01-02', 1, database);
+    await saveSet(current, 60, 6, undefined, database);
+    expect(await copyWorkout('2026-01-01', '2026-01-02', database)).toBe(2);
+    const cards = await getDay('2026-01-02', database);
+    expect(cards.map((c) => c.exercise.id)).toEqual([1, 2, 3]);
+    expect(cards.map((c) => c.sets.length)).toEqual([1, 0, 0]);
+    expect(await database.sets.count()).toBe(2);
+    expect(await copyWorkout('2026-01-01', '2026-01-02', database)).toBe(0);
+    await expect(copyWorkout('2026-01-02', '2026-01-01', database)).rejects.toThrow('earlier');
+    await expect(copyWorkout('2025-12-01', '2026-01-02', database)).rejects.toThrow('no exercises');
+    expect(await database.dayExercises.count()).toBe(7);
+  });
+
+  it('marks only dates with sets and updates the result after deleting the final set', async () => {
+    const logged = await addExerciseToDay('2026-01-01', 1, database);
+    await addExerciseToDay('2026-01-02', 1, database);
+    await saveSet(logged, 50, 8, undefined, database);
+    expect([...await loggedDates(database)]).toEqual(['2026-01-01']);
+    expect(await earlierWorkouts('2026-01-03', database)).toEqual([{ date: '2026-01-02', exercises: 1 }, { date: '2026-01-01', exercises: 1 }]);
+    await database.sets.clear();
+    expect([...await loggedDates(database)]).toEqual([]);
   });
 });

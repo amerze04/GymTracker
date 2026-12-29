@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Session, WorkoutSet } from '../db/types';
-import { addDays, assertLogDate, isLocalDate, localDate, millisecondsUntilMidnight, parseLocalDate } from './dates';
+import { addDays, addMonths, assertLogDate, isLocalDate, localDate, millisecondsUntilMidnight, monthGrid, parseLocalDate } from './dates';
+import { swipeDirection } from './navigation';
 import { estimatedOneRepMax } from './oneRepMax';
 import { lastSession, prefill } from './prefill';
 import { recordSetIds } from './records';
@@ -89,6 +90,24 @@ describe('local calendar dates', () => {
     expect(millisecondsUntilMidnight()).toBe(1000);
     expect(() => assertLogDate('2026-01-03')).toThrow();
     expect(() => assertLogDate('2026-01-02')).not.toThrow();
+  });
+  it('clamps calendar months and starts month grids on Monday', () => {
+    expect(addMonths('2024-03-31', -1)).toBe('2024-02-29');
+    expect(addMonths('2026-12-31', 1)).toBe('2027-01-31');
+    const grid = monthGrid('2026-03-15');
+    expect(grid).toHaveLength(6);
+    expect(grid[0]).toHaveLength(7);
+    expect(grid[0]?.[0]).toBe('2026-02-23');
+    expect(grid.flat()).toContain('2026-03-31');
+  });
+});
+
+describe('day swipes', () => {
+  it('maps right to previous and left to next while ignoring vertical and short gestures', () => {
+    expect(swipeDirection({ x: 100, y: 100 }, { x: 180, y: 110 })).toBe(-1);
+    expect(swipeDirection({ x: 100, y: 100 }, { x: 20, y: 100 })).toBe(1);
+    expect(swipeDirection({ x: 100, y: 100 }, { x: 110, y: 190 })).toBeNull();
+    expect(swipeDirection({ x: 100, y: 100 }, { x: 150, y: 100 })).toBeNull();
   });
 });
 

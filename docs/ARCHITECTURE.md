@@ -4,7 +4,8 @@
 
 Vite serves a strict TypeScript React app. `src/main.tsx` mounts React and a
 HashRouter; `src/App.tsx` defines Day, Exercise Track, exercise picker, and custom
-exercise management routes, plus unknown-route recovery. CSS provides system
+exercise management routes, plus unknown-route recovery. Day includes calendar,
+copy-workout and gesture navigation. CSS provides system
 colors, safe-area padding, and a mobile layout. DatabaseGate opens Dexie before
 rendering routes; StorageBoundary provides a retry screen without clearing data.
 There is no service worker or deployed site yet.
@@ -60,9 +61,17 @@ started editing. Notes and set edits use dialogs. Custom exercise management
 uses separate hash routes; archiving preserves all DayExercise/Set rows.
 
 Calendar strings use local Date components and local calendar arithmetic.
-Recompute today on focus/visibility and at local midnight, preserving an
-explicit historical selection. `createdAt` is a timestamp, not a calendar date;
+`useToday` recomputes today on focus/visibility and at local midnight, preserving
+an explicit historical selection. Home `/` follows today; `/day/YYYY-MM-DD`
+selects history, and the current day's dated route canonicalizes to home.
+`createdAt` is a timestamp, not a calendar date;
 order sets by createdAt and then ID. Render weights in the selected unit.
+
+The calendar renders six Monday-first weeks using local calendar arithmetic;
+only dates with sets get dots. Copy runs in one transaction and appends missing
+active exercises in source position order, without touching any sets. Horizontal
+touch gestures on Day use a pure direction/threshold function and never advance
+past today; controls/dialogs are excluded from gesture handling.
 
 ## Migrations and backups (planned)
 

@@ -6,10 +6,10 @@ changing the Day or Exercise layouts. The spec wins over screenshot details.
 
 ## Current boundary
 
-The user initialized Git and authorized **phase 2: data and workout logging**.
-Implement and check its three smaller milestones, updating docs and committing
-after each. Stop after phase 2 with a short report. Phase 3 and deployment are
-not yet authorized.
+**Phase 2 is implemented and checked.** Stop here with the phase 2 report.
+Phase 3 and deployment are not yet authorized. Git writes are blocked by the
+workspace's `.git` permissions; the user creates milestone commits in their
+terminal. See PROGRESS for checkpoint subjects and verification results.
 
 ## Change discipline
 

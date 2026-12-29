@@ -52,6 +52,29 @@ h3 { font-size: 1rem; margin: 0.35rem 0 0; }
 .day-heading { padding: 1.5rem 0; }
 .day-heading .eyebrow { margin: 0 0 0.5rem; }
 .day-heading h2 { font-size: 1.75rem; margin: 0; }
+.day-screen { touch-action: pan-y; }
+.date-navigation { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 0.5rem; text-align: center; }
+.date-navigation h2 { font-size: clamp(1.1rem, 4.5vw, 1.6rem); }
+.today-button { display: flex; margin: 0.25rem auto -0.75rem; }
+.month-navigation { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+.month-navigation h3 { margin: 0; font-size: 1.125rem; }
+.calendar-dialog { width: min(calc(100% - 1rem), 34rem); }
+.calendar-dialog .dialog-content { padding: 1rem; }
+.calendar-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.calendar-table th { padding-bottom: 0.5rem; color: var(--muted); font-weight: 500; font-size: 0.6875rem; }
+.calendar-table td { padding: 0; }
+.calendar-table button { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: 0.4rem 0; background: transparent; border: 1px solid transparent; font-weight: 500; }
+.calendar-table button[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+.calendar-table button[aria-current="date"] { font-weight: 800; }
+.calendar-table .outside-month { color: var(--muted); }
+.calendar-dot { width: 4px; height: 4px; border-radius: 50%; margin-top: 3px; }
+.calendar-dot.logged, .legend-dot { background: var(--accent); }
+.calendar-legend { display: flex; align-items: center; gap: 0.5rem; justify-content: center; }
+.legend-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; }
+@media (max-width: 360px) {
+  .calendar-dialog { width: 100%; max-width: 100%; }
+  .calendar-dialog .dialog-content { padding: 0.25rem; }
+}
 .workout-cards { display: grid; gap: 1rem; }
 .workout-card { display: block; border: 1px solid var(--border); border-radius: 1rem; color: inherit; background: var(--surface); box-shadow: var(--shadow); text-decoration: none; overflow: hidden; }
 .workout-card > header { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 1rem; border-bottom: 1px solid var(--border); }

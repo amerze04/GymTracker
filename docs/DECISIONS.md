@@ -6,7 +6,8 @@
   own collaborative phase. Stop after foundation checks. The user initializes
   Git and owns the first commit; later milestones end in checked commits.
 - Use npm and commit its lockfile for repeatable installs. Use Node 22.12+ or
-  24 LTS with a Vite-compatible dependency set. No lint/format framework yet:
+  24 LTS with a Vite-compatible dependency set (the phase 2 test dependency
+  raises the minimum; see below). No lint/format framework yet:
   strict TypeScript, behavior tests, and builds are the initial gate.
 - Add dependencies when first used: React/Router and build/test tools now;
   Dexie, Recharts, and the PWA plugin in their feature phases. Do not present a
@@ -68,3 +69,18 @@ update this file and the spec if requirements change.
   doing so would reinterpret history. Archived custom exercises can be restored.
 - Test pure rules and actual Dexie transactions in Node/fake IndexedDB; use
   jsdom and Testing Library for interactive logging/navigation tests.
+- Canonical home `/` follows the current local day; historical days use explicit
+  date routes. Returning to today's dated route canonicalizes it to `/`, so
+  midnight/focus refresh follows today while historical selections stay put.
+- Calendar dots come only from actual sets, not empty exercise rows. The copy
+  picker includes any earlier day with exercises, even without sets; it appends
+  missing active exercises in source order and skips archived exercises.
+- Recognize swipes of at least 60px that are predominantly horizontal; ignore
+  gestures begun on controls or dialogs and allow vertical scrolling. Device
+  gestures and native dialog focus behavior still need real-iPhone verification.
+- jsdom 31 requires Node 22.22.2+, 24.15+ or 26+. Align package engines with that
+  requirement; `.nvmrc` selects current Node 24 LTS. Verification in this session
+  uses the installed Node 26.7.0, not an independently tested Node 24 runtime.
+- Sandbox network and `.git` writes are unavailable to the agent. The user
+  installed dependencies and creates milestone commits; never work around those
+  restrictions or imply the agent performed the commits.

@@ -140,7 +140,7 @@ and backup export/import round trip. Choose the simplest interpretation of
 ambiguities and record it in DECISIONS.
 
 **Current authorization:** phase 1 is complete and the user initialized Git.
-Implement phase 2, then stop with a short report. Phase 3 and deployment await
-the user's next instruction.
+Phase 2 is implemented and checked; stop with a short report. Phase 3 and
+deployment await the user's next instruction.
 At final product handoff, provide a short real-iPhone test checklist and never
 claim those manual checks are verified.
