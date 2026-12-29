@@ -142,6 +142,8 @@ ambiguities and record it in DECISIONS.
 **Current authorization:** phase 1 is complete and the user initialized Git.
 Phases 2 and 3 are complete; phase 3 was committed as one change (`fc7ae84`).
 The user authorized phase 4 deployment to `amerze04/GymTracker` and making that
-repository public if needed for GitHub Pages. Other repositories are out of scope.
+repository public if needed for GitHub Pages. The user made it public and enabled
+Actions as the Pages source. Phase 4 is complete: release `a31ae54` is live at
+`https://amerze04.github.io/GymTracker/`. Other repositories remain out of scope.
 At final product handoff, provide a short real-iPhone test checklist and never
 claim those manual checks are verified.

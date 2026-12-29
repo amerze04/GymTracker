@@ -138,3 +138,7 @@ update this file and the spec if requirements change.
   isolated Chrome smoke, then uploads only dist. Hosted verification checks
   HTTPS, an invisible commit marker, manifest scope, all precached assets and
   Workbox runtime, retrying briefly for CDN propagation.
+- Publication used the connected GitHub API, not local protected `.git` writes.
+  Code release a31ae54 passed the actual build/deploy/verify jobs. A final
+  documentation-only `[skip ci]` commit records the outcome without a redundant
+  app deployment; the live marker remains the verified code-release SHA.

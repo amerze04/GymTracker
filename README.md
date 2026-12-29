@@ -5,6 +5,9 @@ Workouts, exercise notes, history/progress, body weight and settings stay in
 IndexedDB. JSON backup and an offline PWA are implemented. No accounts, backend,
 analytics or online sync. Deployment uses GitHub Pages and GitHub Actions.
 
+**[Open Gym Tracker](https://amerze04.github.io/GymTracker/)** ·
+[Deployment checks](https://github.com/amerze04/GymTracker/actions/workflows/pages.yml)
+
 ## Run and resume
 
 Use current Node 24 LTS (24.15+) and npm; `nvm use` reads `.nvmrc`.
@@ -57,8 +60,7 @@ desktop Chrome testing, not real iPhone verification.
 
 ## Install on iPhone
 
-After the first successful deployment, open
-[Gym Tracker](https://amerze04.github.io/GymTracker/) in Safari → Share → Add to Home Screen, then
+Open [Gym Tracker](https://amerze04.github.io/GymTracker/) in Safari → Share → Add to Home Screen, then
 launch its icon. On the first online load, wait for **Ready for offline use**
 before testing airplane mode. Subsequent views and charts are precached.
 Service workers are disabled in `npm run dev`; use the production preview for
@@ -103,7 +105,7 @@ Check and deploy to GitHub Pages → Run workflow on main. See
 [Actions](https://github.com/amerze04/GymTracker/actions/workflows/pages.yml)
 and [PROGRESS](docs/PROGRESS.md) for actual release status.
 
-Expected URL: https://amerze04.github.io/GymTracker/. Relative asset/manifest
+Live URL: https://amerze04.github.io/GymTracker/. Relative asset/manifest
 paths and hash routing support this subpath. To check a published release:
 
 ```sh
@@ -113,3 +115,8 @@ npm run verify:deployment -- https://amerze04.github.io/GymTracker/ COMMIT_SHA
 The commit marker is invisible metadata, not analytics. Only app assets are
 deployed; workouts and backups are never uploaded. Real iPhone verification
 remains separate from CI and desktop Chrome tests.
+
+Code release `a31ae54` passed all three workflow jobs, including hosted checks
+of 14 URLs and every precache asset. See [the phase 4 report](docs/PHASE_4_REPORT.md).
+Documentation-only verification commits may use `[skip ci]`; the hosted build
+marker identifies the deployed code commit, not a later documentation commit.

@@ -6,11 +6,13 @@ changing the Day or Exercise layouts. The spec wins over screenshot details.
 
 ## Current boundary
 
-**Phase 4 deployment is authorized** for `amerze04/GymTracker` only. Phase 3 is
-committed/pushed as `fc7ae84`. Check Pages Actions, publish and verify the hosted
-release. The user authorized making this repository public if needed for Pages.
-Do not resume local Git permission troubleshooting or modify unrelated repos.
-Record actual hosted results and any settings/access blockers in PROGRESS.
+**All four phases are complete.** Live app:
+`https://amerze04.github.io/GymTracker/`. Code release `a31ae54` passed build,
+browser smoke, deployment and hosted verification. Phase 3 is `fc7ae84`.
+The user authorized this repo's public visibility. Keep future work scoped to
+`amerze04/GymTracker`; no unrelated repository changes or Git permission
+troubleshooting. Read PROGRESS and the phase 4 report before new work. Real
+iPhone checks remain manual and must never be claimed verified by desktop CI.
 
 ## Change discipline
 

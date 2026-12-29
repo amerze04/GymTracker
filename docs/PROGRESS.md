@@ -2,78 +2,69 @@
 
 ## Current checkpoint
 
-**Phase 4 underway.** Phase 3 is committed and pushed as `fc7ae84`. The user
-authorized deployment to `amerze04/GymTracker`, connected the GitHub app and
-allowed public visibility if Pages needs it. Workflow and hosted-release checker
-are implemented. `npm run check` passed: **65 tests in 14 files**, strict
-typecheck, production build and PWA checks. The user configured Pages in their
-browser because the connected tools do not expose repository settings.
-GitHub confirms the repository is now public, as authorized by the user.
-Preparing the deployment commit and monitoring its real Actions/hosted result
-next. No local Git permission troubleshooting.
+**All four phases complete.** Live app:
+https://amerze04.github.io/GymTracker/.
 
-## Four-phase execution plan
+Code release **a31ae54ba95889ecd030ba9466bbe043256433c5** passed every job in
+[Actions run 52509886162](https://github.com/amerze04/GymTracker/actions/runs/52509886162):
+build (including real offline/update Chrome smoke), deploy, and hosted verify.
+Hosted verification confirmed the exact commit, **11 precache assets and 14
+HTTPS URLs**. The user made the repo public and chose Actions as Pages source.
+See [the phase 4 report](PHASE_4_REPORT.md). Real iPhone checks remain manual.
 
-| Phase | Scope | Result / next gate |
+## Phase results
+
+| Phase | Scope | Verified result |
 | --- | --- | --- |
-| 1. Foundation | Docs, React/strict TS/Vite, hash routing, mobile shell, tests/scripts. | Complete: typecheck, 2 tests, build. Initial commit `71d0ce5`. |
-| 2. Data and logging | Dexie/seed/rules; Day/Track/picker/custom management; calendar/navigation/copy. | Complete: gates after each milestone (22 → 27 → 38 tests). Commits `5909126`, `943ba3c`, `bcd972e`. [Report](PHASE_2_REPORT.md). |
-| 3. Complete local app | History/Progress; body weight/settings/backup; PWA/offline/persistence/update UX. | Complete: all milestone gates and user-run browser smoke passed. One final commit, not per-milestone commits. Details below. |
-| 4. Deployment together | Confirm repo/Pages URL; add Actions, deploy, verify hosted paths/worker scope. | Local gate passed (65 tests); workflow and hosted checker ready. Publication/Actions/hosted verification in progress. |
+| 1. Foundation | Docs, strict React/TypeScript/Vite, routing, shell and scripts. | 2 tests/typecheck/build passed. Commit 71d0ce5. |
+| 2. Data and logging | Dexie/seed/rules, Day/Track/custom management, calendar/navigation/copy. | Milestone gates: 22 → 27 → 38 tests. Commits 5909126, 943ba3c, bcd972e. [Report](PHASE_2_REPORT.md). |
+| 3. Complete local app | History/Progress, body weight/settings/backup, PWA/offline/update support. | Milestone gates: 44 → 56 → 60 tests; desktop Chrome smoke passed. Single commit fc7ae84. [Report](PHASE_3_REPORT.md). |
+| 4. Deployment | Pinned Actions, browser gate, Pages, exact hosted-release verification. | Local 65 tests/14 files + typecheck/build/PWA checks passed; all three actual CI jobs passed on a31ae54. [Report](PHASE_4_REPORT.md). |
 
-Do not build on a failing milestone. Keep the same typecheck/test/build gate for
-future work. The phase 3 one-commit instruction overrides older milestone rules.
+Use the full typecheck/test/build gate for future changes. Phase 3's single-
+commit override was fulfilled; phase 4 is a separate deployment commit plus a
+verification-documentation commit.
 
-## Phase 3 gates
+## Verification coverage
 
-1. **History/Progress:** keyboard tabs, newest-first sessions, all required metric/
-   range controls, lazy Recharts, point/session summaries and text alternative.
-   `npm run check` passed: **44 tests / 8 files**, typecheck and build.
-2. **Body weight/settings/backup:** dated CRUD/chart, kg/lb, menu, complete JSON
-   snapshot, file share/download, strict validation and confirmed atomic restore.
-   Gate passed: **56 tests / 11 files**, typecheck/build. Includes actual Dexie
-   round trip and rollback after simulated write failure. A share-cancel test
-   found and fixed a DOMException/Error prototype mismatch.
-3. **PWA:** manifest, iPhone/regular/maskable icons, all-asset precache, persistent
-   storage request, explicit update confirmation and pending-write barrier.
-   Gate passed: **60 tests / 13 files**, typecheck/build and PWA artifact checks.
-   All **11 unique local app assets** are precached, including lazy chart and
-   registration chunks. Dexie v1 was retained unchanged; no migration/reset was
-   needed because all phase 3 fields/tables already existed.
+- Pure prefill/records/Epley/local dates/DST/midnight/units/decimal parsing and
+  progress summaries/ranges.
+- Actual Dexie seed-once/reopen, constraints, archive/history, workout copies,
+  body-weight conflicts, JSON round trip and atomic rollback on write failure.
+- UI flows for logging/edit/delete confirmations, notes, custom exercises,
+  navigation/calendar, tabs, body weight, units, import/export and update consent.
+- Best-effort storage, share/download/cancellation, complete PWA artifact cache.
+- Isolated desktop Chrome: subpath/worker scope, logging/weight/units/backup,
+  offline relaunch/lazy charts/new writes/reload, waiting-worker update retaining
+  every saved table and respecting unsaved input until consent, 320px calendar.
+- Hosted release: HTTPS/exact commit, manifest scope, all precache URLs and
+  Workbox runtime; tests reject stale builds, external/wrong-scope/missing assets.
 
-## Browser verification
+Local tests used Node 26.7.0/npm 11.19.0. GitHub's actual build and Chrome smoke
+also passed on Node 24 from .nvmrc. Browser screenshot results in ignored
+.cache/browser-smoke are desktop checks, not iOS verification.
 
-The sandbox cannot bind localhost (`listen EPERM`), so the user ran
-`node scripts/browser-smoke.mjs` from their terminal. The first attempt exposed
-a driver DOM-serialization bug; it was fixed. The rerun **passed** with no page
-exceptions. Recorded checks:
+## Source control and deployment
 
-- Repository subpath and worker scope; logging, body weight, units, JSON backup
-  export/import and replacement confirmation.
-- Offline navigation/reload, lazy chart load, new offline set and persistence
-  after reload.
-- Real waiting-worker update: no reload before consent, draft stays until
-  confirmation, then every saved table is identical after activation/reload.
-- 320px calendar without horizontal overflow. Light/dark graph and narrow
-  calendar screenshots were inspected.
+Publishing used the connected GitHub API because local .git writes are protected.
+Only GymTracker was modified. Phase 3 was already pushed by the user as fc7ae84.
+Code deployment is a31ae54; a final documentation-only [skip ci] commit records
+this verified outcome without redeploying. The live build marker identifies the
+code release. Local working files mirror publication; local Git metadata may
+need a fetch/mixed-reset to origin/main to align with the API-created commits.
+A mixed reset preserves working files. Do not resume permission troubleshooting.
 
-Results/screenshots are in ignored `.cache/browser-smoke/`; rerun with
-`npm run test:browser` (installed Chrome or `CHROME_BIN`). The harness uses an
-isolated temporary profile/test data and removes its profile/downloads after.
-It is desktop Chrome, not real iOS.
+Future main pushes run npm ci → full gate → Chrome smoke → Pages deploy → hosted
+verify. PRs check but never deploy. Only the deploy job has Pages/OIDC write.
+Actions are pinned to official release SHAs, and only dist is uploaded.
 
-## Environment and remaining limits
+## Remaining manual checks / limits
 
-- Automated gate used Node 26.7.0/npm 11.19.0. `.nvmrc` selects Node 24 LTS
-  (24.15+); that runtime was not independently tested. Engines allow 22.22.2+ / 26+.
-- The user installed Recharts and vite-plugin-pwa because sandbox npm access is
-  blocked. Lockfile includes them; no extra browser-test dependency was added.
-- Phase 3 was committed/pushed by the user as fc7ae84. Phase 4 publishing uses
-  the authorized GitHub connection, scoped only to GymTracker.
-- GitHub Pages workflow is implemented; actual hosting result is pending the
-  first run. Native iPhone Home Screen/standalone,
-  touch/keyboard/dialog behavior, share sheet, persistence, midnight and actual
-  iOS offline/update behavior remain manual checks; see the report checklist.
-- Service workers are production-only. First online load must finish precaching
-  (Ready for offline use) before offline testing. Persistent storage may be
-  denied/unsupported; keep JSON backups. There is no server/account/sync.
+No known automated-check failures. Real iPhone Home Screen/standalone, safe
+areas/theme, touch/decimal keyboards/dialog focus, Files sharing/restore,
+midnight return and actual iOS offline/update retention are **not verified**;
+use the checklist in the phase 3 report. Desktop Chrome/CI is not a substitute.
+
+Service workers are production-only. Wait for Ready for offline use on first
+online load. Persistent storage can be unsupported or denied; export backups.
+No account, backend, analytics or sync. Clearing browser/app data can remove logs.
