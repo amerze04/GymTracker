@@ -10,6 +10,7 @@ import { setWeightLabel } from '../../logic/units';
 import { Message, PageHeader } from '../../components/PageHeader';
 import { Calendar } from '../../components/Calendar';
 import { useToday } from '../../components/useToday';
+import { AppMenu } from '../../components/AppMenu';
 import { CopyWorkoutDialog } from './CopyWorkoutDialog';
 
 export default function DayScreen() {
@@ -58,7 +59,7 @@ function DayContent({ date, today }: { date: string; today: string }) {
     return { cards, unit: settings?.unit ?? 'kg', records };
   }, [date]);
   return <main className="app-shell day-screen" onTouchStart={touchStart} onTouchEnd={touchEnd} onTouchCancel={() => { touch.current = null; }}>
-    <PageHeader title="Gym Tracker"><button type="button" className="icon-button" aria-label="Open calendar" onClick={() => setCalendarOpen(true)}>▦</button><Link className="text-button" to="/exercises">Exercises</Link></PageHeader>
+    <PageHeader title="Gym Tracker"><button type="button" className="icon-button" aria-label="Open calendar" onClick={() => setCalendarOpen(true)}>▦</button><AppMenu /></PageHeader>
     <div className="day-heading">
       <div className="date-navigation">
         <button type="button" className="icon-button" aria-label="Previous day" onClick={() => goTo(addDays(date, -1))}>‹</button>

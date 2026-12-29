@@ -1,95 +1,92 @@
 # Architecture
 
-## Current foundation
+## App and structure
 
-Vite serves a strict TypeScript React app. `src/main.tsx` mounts React and a
-HashRouter; `src/App.tsx` defines Day, Exercise Track, exercise picker, and custom
-exercise management routes, plus unknown-route recovery. Day includes calendar,
-copy-workout and gesture navigation. CSS provides system
-colors, safe-area padding, and a mobile layout. DatabaseGate opens Dexie before
-rendering routes; StorageBoundary provides a retry screen without clearing data.
-There is no service worker or deployed site yet.
-
-## Target structure
+Strict TypeScript React/Vite app with HashRouter. App routes: Day, Exercise
+(Track/History/Progress), picker, custom management, BodyWeight and Settings.
+DatabaseGate opens Dexie before views render; StorageBoundary offers retry
+without clearing data. No backend or global state library.
 
 ```text
 src/
-  db/          Dexie schema, explicit migrations, once-only seed, JSON backup
-  logic/       pure dates, units, 1RM, prefill, records and session summaries
-  screens/     Day, Exercise, ExercisePicker/Management, BodyWeight, Settings
-  components/  shared controls, calendar, dialogs, charts, navigation
+  db/          types/schema/seed, validated writes, backup snapshot/validation
+  logic/       local dates, units, prefill, records, 1RM, progress, storage request
+  screens/     one folder per screen; interactive integration tests alongside
+  components/  forms, dialogs, calendar, menu, lazy Recharts, PWA status
+scripts/       icon generation, production PWA checks, isolated Chrome smoke
+public/icons/  vector source and committed PNGs
 ```
 
-Screens query Dexie through useLiveQuery; `db/workouts.ts` holds validated writes
-and shared day/session queries. Local React state handles forms and dialogs.
-The shared useAction hook prevents duplicate submissions and displays errors.
-Native dialogs provide focus trapping, Escape dismissal and modal semantics.
-No separate store or repository/service hierarchy.
+Screens use Dexie useLiveQuery; shared writes/queries live in db modules.
+Local state owns drafts, tabs and dialogs. useAction serializes submissions and
+shows failures. Native dialogs supply focus trapping and modal semantics.
+All fonts/assets are local. Calendar dates never pass through UTC.
 
-## Planned schema and indexes
+## Database (released Dexie v1)
 
-Numeric auto-increment IDs identify exercises, day exercises, and sets. Use
-`WorkoutSet` as the TypeScript name to avoid colliding with JavaScript `Set`.
-
-| Table | Keys and useful indexes | Relationship/invariant |
+| Table | Keys/indexes | Invariants |
 | --- | --- | --- |
-| exercises | `++id`, category, name | note/type/custom/archive flags |
-| dayExercises | `++id`, date, exerciseId, unique `[date+exerciseId]` | exercise FK; position orders cards |
-| sets | `++id`, dayExerciseId | day exercise FK; kg/reps/createdAt |
-| bodyWeights | date primary key | one kg value per local date |
-| settings | fixed singleton key | unit, seed version, last-export metadata |
+| exercises | `++id`, name, category | name/category/type/note/custom/archive |
+| dayExercises | `++id`, date, exerciseId, unique `[date+exerciseId]` | position orders cards; exercise FK |
+| sets | `++id`, dayExerciseId | kg/reps/createdAt; day-exercise FK |
+| bodyWeights | date primary key | one positive kg value per local date |
+| settings | fixed `preferences` key | unit, seedVersion, optional lastExportAt |
 
-Dexie version 1 implements these indexes in `src/db/database.ts`. Its populate
-transaction seeds 60 exercises and singleton settings only on database creation.
-IndexedDB does not enforce foreign keys; `workouts.ts` validates relationships
-and owns transactional writes. Removing a day exercise deletes its sets
-atomically after confirmation. Archiving only changes the exercise flag.
+WorkoutSet avoids colliding with JavaScript Set. Creation-only populate seeds
+60 exercises and settings atomically. Phase 3 adds no schema fields, so v1 stays
+unchanged. Future changes append Dexie versions/upgrade transforms; never reset
+or reseed on render/update. IndexedDB has no FK constraints: writes and backup
+validation enforce them. Day-exercise deletion cascades sets in one transaction;
+archive changes a flag only. Body-weight date moves are atomic and reject conflicts.
 
-## Data flow and rules
+## Derived views and input
 
-1. A route selects a local date and optionally an exercise.
-2. A live Dexie query supplies exercises/sets. Pure functions derive prefill,
-   records, and chart series from those rows.
-3. Controlled inputs retain decimal text; parse comma or dot on validation and
-   convert display units to kg once at the persistence boundary.
-4. Transactional writes update Dexie; dependent views refresh. Records remain
-   derived, so editing/deleting history cannot leave stale flags.
+Convert kg only at display/input boundaries; retain controlled decimal text
+and accept comma/dot. Unchanged body-weight edits retain exact stored precision.
+Settings unit changes do not rewrite stored weights. Order sets by createdAt,
+then ID. Records and chart summaries are derived, never stored.
 
-Track derives the next draft from the last earlier nonempty session and refreshes
-it after writes; background query updates do not overwrite a draft the user has
-started editing. Notes and set edits use dialogs. Custom exercise management
-uses separate hash routes; archiving preserves all DayExercise/Set rows.
+Prefill uses set N of the latest earlier nonempty day; otherwise the latest
+selected-day set. Refresh after writes without overwriting an edited draft.
+History is newest first through today. Progress filters nonempty sessions through
+the selected day with locally clamped calendar ranges. Weighted/bodyweight
+metrics are separate. Lazy TrendChart uses Recharts; point and text-list actions
+open identical session summaries with a link to Track.
 
-Calendar strings use local Date components and local calendar arithmetic.
-`useToday` recomputes today on focus/visibility and at local midnight, preserving
-an explicit historical selection. Home `/` follows today; `/day/YYYY-MM-DD`
-selects history, and the current day's dated route canonicalizes to home.
-`createdAt` is a timestamp, not a calendar date;
-order sets by createdAt and then ID. Render weights in the selected unit.
+Home `/` follows useToday's local-midnight/focus/visibility clock. Explicit
+historical routes stay selected; today's dated route canonicalizes to Home.
+Calendar uses six Monday-first weeks; only sets produce dots. Copy appends
+missing active exercises in source order without sets. Horizontal gestures
+exclude controls/dialogs, preserve vertical scroll/pinch zoom and stop at today.
 
-The calendar renders six Monday-first weeks using local calendar arithmetic;
-only dates with sets get dots. Copy runs in one transaction and appends missing
-active exercises in source position order, without touching any sets. Horizontal
-touch gestures on Day use a pure direction/threshold function and never advance
-past today; controls/dialogs are excluded from gesture handling.
+## Backup
 
-## Migrations and backups (planned)
+Backup schema v1 is independent of Dexie's schema version. Export reads all
+five tables in one readonly transaction; serialization validates the snapshot.
+The file copy records its creation as last export; the live database is updated
+only after successful share/download handoff. A prepared-file dialog makes the
+share action synchronous with an iOS user tap; downloads use a short-lived blob URL.
 
-Keep released Dexie versions; append versions and `upgrade` transforms for
-changes. Populate the initial catalog and singleton settings atomically once.
-Never reseed on render or reset a database during a service worker update.
+Validate envelope/version, allowed fields, types/ranges, real local dates,
+unique IDs/names/date pairs/positions and all FKs, including required weighted-set
+weights. Cap JSON at 50 MiB. Import validates before confirmation and again at
+its write boundary; clear/repopulate all tables in one transaction. Any failure
+rolls back. Restore IDs and archive flags without reseeding. Valid future dates
+are preserved across timezone changes, while manual logging stays <= today.
 
-Backups use a versioned JSON envelope containing every table and export metadata.
-Validate types, finite numbers, ranges, local date validity, unique keys, and
-foreign keys before asking to replace anything. Replace all tables in a single
-transaction, preserving IDs and archived history. Unsupported backup versions
-are rejected without altering the current database. Test real Dexie operations
-against fake IndexedDB, including rollback on failure.
+## PWA and updates
 
-## PWA and hosting (later phases)
+vite-plugin-pwa generates the manifest and Workbox worker for production only.
+Relative id/start_url/scope/assets support repository subpaths. Precache all HTML,
+CSS, JS (including lazy chart/registration chunks), icons and manifest. No user
+data is cached by the worker. check-pwa verifies every emitted app asset is in
+precache, plus standalone scope/icons. Workbox's own imported runtime is stored
+with the installed worker; it is not an app precache entry.
 
-Phase 3 adds manifest/icons, local app-shell precaching through vite-plugin-pwa,
-persistent storage request, and an explicit update prompt to protect unsaved
-inputs. All fonts/assets stay local. Phase 4 adds the GitHub Pages Actions
-workflow and verifies repository subpath/scope behavior with the user. Relative
-Vite asset paths and hash routes keep the foundation independent of repo name.
+PwaStatus requests persistent storage best effort, reports offline readiness and
+checks static worker updates on focus/visibility/online. A waiting worker requires
+Review update plus explicit reload confirmation. A readonly transaction across
+all tables waits behind pending writes before activation/reload. Updates clean
+obsolete app caches, never IndexedDB. Desktop Chrome smoke tests use an isolated
+temporary profile; real iPhone checks and hosted scope checks remain separate.
+Deployment/Actions are phase 4 and have not been added.

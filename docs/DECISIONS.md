@@ -84,3 +84,43 @@ update this file and the spec if requirements change.
 - Sandbox network and `.git` writes are unavailable to the agent. The user
   installed dependencies and creates milestone commits; never work around those
   restrictions or imply the agent performed the commits.
+
+## Phase 3
+
+- User override: check each smaller milestone, but combine all phase 3 changes
+  into one final commit. Do not revisit Git permissions or request interim
+  commits. Deployment stays separate.
+- Progress displays one selected metric at a time; default range is 3M, anchored
+  on the selected workout date. History includes all logged sessions through
+  today. Chart points open a session summary with a link to Track; a text list
+  provides the same access without using the chart.
+- Backup schema v1 is separate from Dexie's version. Existing Dexie v1 already
+  contains bodyWeights and all settings fields, so phase 3 needs no artificial
+  database migration. Keep v1 intact and append migrations for future changes.
+- Validate every table/field, enum, finite value/range, unique key and foreign
+  key; reject unsupported fields/versions. Cap JSON at 50 MiB. Imported calendar
+  dates may be in the future to preserve backups across time-zone changes;
+  manual logging and day navigation still stop at today.
+- Export prepares a consistent snapshot first, then offers Share/Download in a
+  dialog. The second tap retains iOS's user activation for sharing files. Cancel
+  never updates last-export metadata; successful share/download handoff does.
+  The backup copy records its creation timestamp as last export; preparing it
+  does not modify the current database.
+- One body-weight entry per local date. Editing can move it to an unused date
+  atomically. Accept weights above zero up to 1,000 kg. Leaving its weight field
+  unchanged retains the stored precision when editing the date in lb.
+- PWA uses prompt-based activation, claims clients after activation and precaches
+  every local app asset, including lazy chart and worker-registration chunks.
+  Build verifies precache coverage, manifest scope and PNG dimensions. Keep the
+  service worker disabled in development to avoid stale development assets.
+- Reproducible geometric barbell icons are source SVG plus generated opaque PNGs;
+  the same centered design fits the maskable safe area. `npm run icons` regenerates
+  them with Node built-ins and no image dependency.
+- Request persistent storage once at production startup, best effort. Check for
+  updates on focus/visibility/online. Activation requires review/confirmation and
+  waits behind pending IndexedDB writes; no update path clears user data.
+- Browser smoke testing uses installed Chrome's DevTools protocol via Node's
+  WebSocket, with an isolated temporary profile and localhost server under a
+  repository subpath. No browser automation dependency or real user data. The
+  sandbox blocks localhost binding, so run `npm run test:browser` from a normal
+  terminal; results/screenshots go to ignored `.cache/browser-smoke/`.

@@ -6,10 +6,11 @@ changing the Day or Exercise layouts. The spec wins over screenshot details.
 
 ## Current boundary
 
-**Phase 2 is implemented and checked.** Stop here with the phase 2 report.
-Phase 3 and deployment are not yet authorized. Git writes are blocked by the
-workspace's `.git` permissions; the user creates milestone commits in their
-terminal. See PROGRESS for checkpoint subjects and verification results.
+**Phase 3 is complete and checked. Stop before deployment.** The user requested
+**one commit for the whole phase**, overriding the earlier per-milestone commit
+rule. Changes are left together for that commit; do not resume Git permission
+troubleshooting or request interim commits. Deployment remains phase 4 and is
+not yet authorized. Read the phase 3 report and PROGRESS before resuming.
 
 ## Change discipline
 
@@ -34,8 +35,8 @@ terminal. See PROGRESS for checkpoint subjects and verification results.
 
 The four phases in PROGRESS group the original smaller milestones. For each
 milestone, run `npm run typecheck`, `npm test`, and `npm run build`; fix failures
-before continuing, update PROGRESS, then commit once the user has initialized
-Git. Phase 1 deliberately leaves its commit to the user. Run `npm run check` for
+before continuing and update PROGRESS. For phase 3, prepare one final commit as
+the user requested; do not ask for interim commits. Run `npm run check` for
 the full gate. Do not call a check passed unless it ran successfully.
 
 Required Vitest coverage as features arrive: prefill, records, Epley 1RM, local

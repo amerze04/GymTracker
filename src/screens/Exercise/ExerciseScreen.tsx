@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { db } from '../../db/database';
@@ -12,6 +12,10 @@ import { ConfirmDialog, Dialog } from '../../components/Dialog';
 import { ActionError, Message, PageHeader } from '../../components/PageHeader';
 import { draftFromSet, SetForm } from '../../components/SetForm';
 import { useAction } from '../../components/useAction';
+import { ExerciseHistory } from './ExerciseHistory';
+import { ExerciseProgress } from './ExerciseProgress';
+
+const TABS = ['Track', 'History', 'Progress'] as const;
 
 export default function ExerciseScreen() {
   const { date = '', exerciseId = '' } = useParams();
@@ -37,10 +41,19 @@ function Track({ date, exercise, sessions, unit }: { date: string; exercise: Exe
   const [noteOpen, setNoteOpen] = useState(false);
   const [removeOpen, setRemoveOpen] = useState(false);
   const action = useAction();
+  const [tab, setTab] = useState<typeof TABS[number]>('Track');
+  const tabId = useId();
   const back = `/day/${date}`;
   return <main className="app-shell">
     <PageHeader title={exercise.name} backTo={back} />
     <p className="screen-subtitle">{dateLabel(date)} · {exercise.category}{exercise.isArchived ? ' · Archived' : ''}</p>
+    <div className="tab-bar" role="tablist" aria-label="Exercise views">{TABS.map((name, index) => <button type="button" key={name}
+      id={`${tabId}-${name}`} role="tab" aria-selected={tab === name} tabIndex={tab === name ? 0 : -1} aria-controls={`${tabId}-${name}-panel`}
+      onClick={() => setTab(name)} onKeyDown={(event) => {
+        const next = event.key === 'ArrowRight' ? (index + 1) % 3 : event.key === 'ArrowLeft' ? (index + 2) % 3 : event.key === 'Home' ? 0 : event.key === 'End' ? 2 : null;
+        if (next !== null) { event.preventDefault(); setTab(TABS[next]!); document.getElementById(`${tabId}-${TABS[next]}`)?.focus(); }
+      }}>{name}</button>)}</div>
+    <div role="tabpanel" id={`${tabId}-Track-panel`} aria-labelledby={`${tabId}-Track`} hidden={tab !== 'Track'}>
     <div className="note-row"><p>{exercise.note || 'No exercise note'}</p><button type="button" className="text-button" onClick={() => setNoteOpen(true)}>Edit note</button></div>
     {current ? <>
       <section className="panel"><h2 className="section-title">Track</h2><SetForm key={current.dayExerciseId} type={exercise.type} unit={unit}
@@ -64,6 +77,9 @@ function Track({ date, exercise, sessions, unit }: { date: string; exercise: Exe
     {exercise.isCustom && <Link className="text-button full-width" to={`/exercises/${exercise.id}/edit?return=${encodeURIComponent(`/day/${date}/exercise/${exercise.id}`)}`}>Edit exercise details</Link>}
     {current && <button type="button" className="danger-text full-width" disabled={action.busy} onClick={() => setRemoveOpen(true)}>Remove exercise from day</button>}
     <ActionError error={action.error} />
+    </div>
+    {tab === 'History' && <div role="tabpanel" id={`${tabId}-History-panel`} aria-labelledby={`${tabId}-History`}><ExerciseHistory exercise={exercise} sessions={sessions} unit={unit} onOpen={() => setTab('Track')} /></div>}
+    {tab === 'Progress' && <div role="tabpanel" id={`${tabId}-Progress-panel`} aria-labelledby={`${tabId}-Progress`}><ExerciseProgress exercise={exercise} sessions={sessions} unit={unit} date={date} onOpen={() => setTab('Track')} /></div>}
     {noteOpen && <NoteEditor exercise={exercise} onClose={() => setNoteOpen(false)} />}
     {editing && <EditSet set={editing} type={exercise.type} unit={unit} onClose={() => setEditing(null)} />}
     {removeOpen && current && <ConfirmDialog title="Remove exercise?" description="This removes the exercise and all its sets from this day. Other days and the exercise catalog are kept."

@@ -4,6 +4,8 @@ import ExerciseScreen from './screens/Exercise/ExerciseScreen';
 import ExercisePickerScreen from './screens/ExercisePicker/ExercisePickerScreen';
 import ExerciseManagementScreen from './screens/ExerciseManagement/ExerciseManagementScreen';
 import ExerciseEditorScreen from './screens/ExerciseManagement/ExerciseEditorScreen';
+import BodyWeightScreen from './screens/BodyWeight/BodyWeightScreen';
+import SettingsScreen from './screens/Settings/SettingsScreen';
 
 export default function App() {
   return (
@@ -15,6 +17,8 @@ export default function App() {
       <Route path="/exercises" element={<ExerciseManagementScreen />} />
       <Route path="/exercises/new" element={<ExerciseEditorScreen />} />
       <Route path="/exercises/:exerciseId/edit" element={<ExerciseEditorScreen />} />
+      <Route path="/body-weight" element={<BodyWeightScreen />} />
+      <Route path="/settings" element={<SettingsScreen />} />
       <Route
         path="*"
         element={
